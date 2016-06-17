@@ -182,16 +182,18 @@ and discover which driver number you need with:
 If you don't use Muon, download the CUDA toolkit network installer and the CUDNN package from the NVIDIA site, after registering and filling out the forms.
 https://developer.nvidia.com/cuda-downloads
 
-Install the cuda toolkit 7.5 version manually in the terminal as instructed
+Install the cuda toolkit 8.0 version manually in the terminal as instructed
 at the website.
 
 ```
-    sudo dpkg -i cuda-repo-ubuntu1504_7.5-18_amd64.deb
+    sudo chmod 755 cuda8X
 
-    sudo apt-get update
+    sudo ./cuda8X
 
-    sudo apt-get install cuda
 ```
+> Read Leacensi, 
+
+> if Driver Nvidia alrady install, skip instal graphic driver
 
 
 Download and install .deb package for the CUDNN 5 library from https://developer.nvidia.com/cudnn.

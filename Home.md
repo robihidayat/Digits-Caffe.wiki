@@ -41,7 +41,6 @@ sudo apt-get install -y libopencv-dev
 For the instructions on how to use the OpenCV version 3.1, please see https://github.com/BVLC/caffe/wiki/Ubuntu-16.04-or-15.10-OpenCV-3.1-Installation-Guide
 
 The configuration settings will differ for OpenCV 3.1 as you can see above, but here we continue with the basic settings that imply the version 2.x.
-
 Go to the https://github.com/BVLC/caffe and download zip archive. Unpack it to ~/bin/ or any other location. Enter the caffe-master directory in the terminal window.
 
 Copy the Makefile.config.example to Makefile.config like this:
@@ -52,7 +51,7 @@ cp Makefile.config.example Makefile.config
 
 and open it for editing (with a text editor). I use the kate editor for this purpose, so the command that I execute goes as follows. You first need to install the kate editor with:
 
-```
+
 and then you can edit the configuration file with:
 
 ```

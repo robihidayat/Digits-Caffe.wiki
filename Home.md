@@ -53,15 +53,13 @@ cp Makefile.config.example Makefile.config
 and open it for editing (with a text editor). I use the kate editor for this purpose, so the command that I execute goes as follows. You first need to install the kate editor with:
 
 ```
-sudo apt-get install kate
-```
-
 and then you can edit the configuration file with:
 
 ```
-kate ./Makefile.config &
+sudo gedit ./Makefile.config &
 ```
 
+> skip if u use GPU
 The following line in the configuration file tells the program to use CPU only for the computations. 
 
 > CPU_ONLY := 1

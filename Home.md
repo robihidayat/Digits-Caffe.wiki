@@ -183,15 +183,16 @@ If you don't use Muon, download the CUDA toolkit network installer and the CUDNN
 https://developer.nvidia.com/cuda-downloads
 
 Install the cuda toolkit 8.0 version manually in the terminal as instructed
-at the website.
+at the website https://developer.nvidia.com/cuda-toolkit.
 
 ```
-    sudo chmod 755 cuda8X
+    sudo chmod 755 cuda8X.run
 
     sudo ./cuda8X
 
 ```
 > Read Leacensi, 
+
 
 > if Driver Nvidia alrady install, skip instal graphic driver
 

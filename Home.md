@@ -212,3 +212,6 @@ export
 Edit the Makefile.config in Caffe directory accordingly (as described in the config file itself) and recompile the Caffe to support the GPU computation. To recompile, first execute "make clean".
 
 ----------------------------------------------------------------------------------------
+
+##Digits
+> https://github.com/NVIDIA/DIGITS/blob/master/docs/BuildDigits.md

@@ -147,6 +147,9 @@ sebelum tahap ini dilanjutkan, silakan install Cuda 8 jika anda belum menginstal
 
 >Jika anda sudah selesai dengan proses instalasi cuda, silakan lanjutkan tahap ini. 
 
+
+###4. Instalasi Caffe
+
 Next, in any case execute:
 
 ```

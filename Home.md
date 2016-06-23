@@ -141,7 +141,9 @@ for req in $(cat requirements.txt); do sudo -H pip install $req --upgrade; done
 
 --------------------------------------------------------------------------------------------------------------
 
-The build process will fail in Ubuntu 16.05 due to the GCC 5.x compiler, when compiling Cuda 7.5 sources. The updated version of Cuda Toolkit 8.0RC is compatible with GCC 5.x compiler in Ubuntu 16.05. Once Cuda Toolkit 8.0RC is installed, Caffe will successfully build and run in Ubuntu 16.05.
+proses build akan fial pada ubuntu 16.04 karena compailer GCC 5.x, saat mengkompaile source cuda 7.5, oleh karena itu gunakan Cuda Toolkit ver. 8.0 agar proses compile dengan GCC 5.x berhasil. 
+
+sebelum tahap ini dilanjutkan, silakan install Cuda 8 jika anda belum menginstalnya. 
 
 Next, in any case execute:
 
@@ -188,22 +190,12 @@ and fill out a form with some easy questions, you will have the package made aut
 
 ----------------------------------------------------------------------------------------------------
 
-### The GPU support prerequisites
+## Requirement untuk GPU
 
+###1. Instalasi Driver Graphic
+pada ubuntu, updatelah repository driver dan install Nvidia Graphic Driver. lihat ada https://help.ubuntu.com/community/BinaryDriverHowto/Nvidia. atau jika ingin proses lebih mudah, System Setting > Software and Update > Additional Driver. Silakan aktifan binarry driver Nvidia dengan versi yang paling baru. 
 
-In Ubuntu desktop, enable the use of proprietary drivers in the Software & Updates Center for your desktop and install the NVIDIA graphics driver first from the main Ubuntu package repository. See https://help.ubuntu.com/community/BinaryDriverHowto/Nvidia
-
-Alternatively, the best option is to use the Muon package manager (especially in Kubuntu 16.04). There you will find the NVIDIA driver and Cuda Toolkit packages. They are given through the standard Canonical and Canonical Partners software sources (repositories). Before this installation occurs, you may need to install the Muon manager itself with the following command:
-
-    sudo apt-get install muon
-
-and discover which driver number you need with:
-
-    sudo ubuntu-drivers devices
-    
-If you don't use Muon, download the CUDA toolkit network installer and the CUDNN package from the NVIDIA site, after registering and filling out the forms.
-https://developer.nvidia.com/cuda-downloads
-
+###2. Instalasi CUDA Toolkit
 Install the cuda toolkit 8.0 version manually in the terminal as instructed
 at the website https://developer.nvidia.com/cuda-toolkit.
 

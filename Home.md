@@ -246,5 +246,54 @@ Kembali ke tahap, Instalasi caffe. Jika anda sudah mengcompile maka recompile de
 Setelah Caffe dan Cuda Toolkit selesai di install. Tahap berikutnya adalah proses instalasi Digits. 
 Digits adalah visualisasi dari proses deeplearning yang dapat mempermudah kita dalam proses learning dan pembuatan database LMBD. 
 
+Jika Kalian menggunakan ubuntu 14.04 silakan gunakan instruksi berikut ini https://github.com/NVIDIA/DIGITS/blob/master/docs/UbuntuInstall.md. 
 
-> https://github.com/NVIDIA/DIGITS/blob/master/docs/BuildDigits.md
+###1. Install Dependenci  
+Install Dependensi untuk Digits:
+
+~~~
+sudo apt-get install --no-install-recommends git graphviz gunicorn python-dev python-flask python-flaskext.wtf python-gevent python-h5py python-numpy python-pil python-protobuf python-scipy
+~~~
+
+>Note: Proses instalasi digits setelah proses instalasi caffe selesai. karena requirement daru digits adalah caffe. 
+
+###2. Download Source
+
+~~~
+DIGITS_HOME=~/digits
+git clone https://github.com/NVIDIA/DIGITS.git $DIGITS_HOME
+~~~
+
+###3. Python Packages
+ada beberapa instalasi dependensi dari python. silakan update:
+
+~~~
+sudo pip install -r $DIGITS_HOME/requirements.txt
+~~~
+
+###3. Starting Server
+
+masuk pada dir. digits dan jalankan perintah dibawah untuk memulai digits
+
+~~~
+./digits-devserver
+~~~
+
+Masukan Dir. dari Caffe. jika telah selesai memasukan dir. dari caffe maka anda bisa meilhat digits pada alamat http://localhost:5000/
+
+>tahap ini untuk mengenal lebih tentang settingan digits:
+
+~~~
+$ ./digits-devserver --help
+usage: digits-devserver [-h] [-p PORT] [-c] [-d] [--version]
+
+Run the DIGITS development server
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -p PORT, --port PORT  Port to run app on (default 5000)
+  -c, --config          Edit the application configuration
+  -d, --debug           Run the application in debug mode (reloads when the
+                        source changes and gives more detailed error messages)
+  --version             Print the version number and exit
+~~~

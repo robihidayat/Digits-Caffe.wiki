@@ -1,8 +1,9 @@
-Welcome to the Digits-Caffe wiki!
+#Welcome to the Digits-Caffe wiki!
 
-The following guide includes the how-to instructions for the installation of BVLC/Caffe in Ubuntu 16.04 (preliminary procedure does not function with the current Cuda Toolkit) or 15.10 Linux (works well). This also includes the KUbuntu 16.04 or 15.10 and the related distributions.
+Selamat datang di guide instalasi Digits-Caffe, Ini ini adalah instruksi proses instalasi Nvidia Digits pada OS Ubuntu 15.04 atau Ubuntu 16.04. Jika anda ingin proses instalasi yang mudah, gunakan ubuntu 14.04.
 
-Execute these commands first:
+
+## 1. Instalasi Dependensi
 
 ```shell
 
@@ -38,12 +39,13 @@ sudo apt-get install -y libopencv-dev
 
 ```
 
-For the instructions on how to use the OpenCV version 3.1, please see https://github.com/BVLC/caffe/wiki/Ubuntu-16.04-or-15.10-OpenCV-3.1-Installation-Guide
+untuk OpenCV 3.1, anda bisa menggunjungi pada website ini https://github.com/BVLC/caffe/wiki/Ubuntu-16.04-or-15.10-OpenCV-3.1-Installation-Guide. konfigurasi setting untuk Opencv 3.1 sedikit berbeda, silakan lihat sendiri. 
 
-The configuration settings will differ for OpenCV 3.1 as you can see above, but here we continue with the basic settings that imply the version 2.x.
-Go to the https://github.com/BVLC/caffe and download zip archive. Unpack it to ~/bin/ or any other location. Enter the caffe-master directory in the terminal window.
+## 2. Download Caffe
+Digits adalah visualisasi deeplearning, dalam hal ini framwork deeplearning yang digunakan adalah caffe. 
+silakan mengunjungi https://github.com/BVLC/caffe dan download zip. kemudian ekstrak ke ~/bin/ atau dimanapun lokasi dari master caffe tersebut.
 
-Copy the Makefile.config.example to Makefile.config like this:
+Setelah selesai proses download dan ekstraksi silakan coppy file Makefile.config.example to Makefile.config dibawah ini dengan instruksi. 
 
 ```
 cp Makefile.config.example Makefile.config

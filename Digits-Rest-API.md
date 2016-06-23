@@ -47,7 +47,7 @@ Methods: **POST**
 
 $ curl http://0.0.0.0:5000/datasets/id-digits.json
 
- #curl http://0.0.0.0:5000/models/images/classification/classify_one.json -XPOST -F job_id=20160621-205218-1c17 -F /home/sendowo/mnist/test/0/00003.png
+#curl http://0.0.0.0:5000/models/images/classification/classify_one.json -XPOST -F job_id=20160621-205218-1c17 -F image_file=@/home/sendowo/mnist/test/0/00003.png
 
 ~~~
 

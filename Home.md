@@ -196,36 +196,51 @@ and fill out a form with some easy questions, you will have the package made aut
 pada ubuntu, updatelah repository driver dan install Nvidia Graphic Driver. lihat ada https://help.ubuntu.com/community/BinaryDriverHowto/Nvidia. atau jika ingin proses lebih mudah, System Setting > Software and Update > Additional Driver. Silakan aktifan binarry driver Nvidia dengan versi yang paling baru. 
 
 ###2. Instalasi CUDA Toolkit
-Install the cuda toolkit 8.0 version manually in the terminal as instructed
-at the website https://developer.nvidia.com/cuda-toolkit.
+silakan kunjungi website cuda toolkit di https://developer.nvidia.com/cuda-toolkit dan download untuk proses instlasi. ada tiga pilihan file, tapi saya menyarankan untuk menggunakan versi .runfile . Jangan lupa unutk membuat akun nvidia. 
+
+
+
 
 ```
-    sudo chmod 755 cuda8X.run
+    sudo chmod 755 cuda_8.0.27_linux-run.run
 
-    sudo ./cuda8X
-
-```
-> Read Leacensi, 
-
-
-> if Driver Nvidia alrady install, skip instal graphic driver
-
-
-Download and install .deb package for the CUDNN 5 library from https://developer.nvidia.com/cudnn.
-
-Alternatively, put all the downloaded and unpacked CUDNN version 4 files manually starting with the search path directory where the CUDA toolkit is, each file in its own respective directory. That directory could be /usr/local/cuda or /usr if you installed from the Muon package manager. CUDNN 4 works with Caffe.
-
-Example of unpacking and installing the CUDNN 4 archive. The unpacked directory content should be copied from /lib64 directory to /usr/lib/x86_64-linux-gnu/ and from /include directory to /usr/include/.
-
-You can check your Ubuntu environment variables after the reboot, by executing the command:
+    sudo ./cuda_8.0.27_linux-run.run
 
 ```
-export
-```
+> BACA Leacensi, untuk mempercepat anda membaca gunakan tombol spasi.  
 
-Edit the Makefile.config in Caffe directory accordingly (as described in the config file itself) and recompile the Caffe to support the GPU computation. To recompile, first execute "make clean".
+> Jika anda sudah menginstall driver grafik, maka skip tahap instal graphic driver
+
+###3. Setting Envirement System 
+Setelah Selesai proses instalasi, anda akan diminta untuk mengupdate envirement system .bashrc 
+
+~~~
+sudo gedit ~/.bashrc
+~~~
+
+> tambahkan pada code terakhir
+
+~~~
+#add env 
+export CUDA_HOME=/usr/local/cuda-8.0
+export LD_LIBRARY_PATH=${CUDA_HOME}/lib64
+
+PATH=${CUDA_HOME}/bin:${PATH} 
+export PATH
+~~~
+
+###4. Install CUDNN
+Download dan Install .deb untuk CUDNN 5 library dari website https://developer.nvidia.com/cudnn.
+
+Alternative, silakan download zip file dan extrak pada path yang sama dengan Cuda Toolkit berada. bisa jadi file cuda berada pada
+
+> /usr/local/cuda-8.0
+
+Reboot Ubuntu, setelah menambahkan envirement System. 
+
+Kembali ke tahap, Instalasi caffe. Jika anda sudah mengcompile maka recompile dengan "make clean".
 
 ----------------------------------------------------------------------------------------
 
-##Digits
+##Instalasi Digits
 > https://github.com/NVIDIA/DIGITS/blob/master/docs/BuildDigits.md

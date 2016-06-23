@@ -145,6 +145,8 @@ proses build akan fial pada ubuntu 16.04 karena compailer GCC 5.x, saat mengkomp
 
 sebelum tahap ini dilanjutkan, silakan install Cuda 8 jika anda belum menginstalnya. 
 
+>Jika anda sudah selesai dengan proses instalasi cuda, silakan lanjutkan tahap ini. 
+
 Next, in any case execute:
 
 ```
@@ -152,7 +154,7 @@ cd ..
 
 (now you are in caffe-master directory)
 
-make all
+make all 
 
 make test
 
@@ -163,18 +165,15 @@ make pycaffe      -should be finished already, so you can omit this one
 make distribute
 ```
 
-In order to make the Python work with Caffe, open the file ~/.bashrc for editing in your favorite text editor. There, add the following line at the end of file:
+Agar Python bisa bekerja dengan Caffe, silakan update env. system dengan menambahkan ~/.bashrc dengan text editor favorit anda. 
+
+tambahkan pada line terakhir :
 
 > export PYTHONPATH=/path/to/caffe-master/python:$PYTHONPATH
 
-You can also execute that same line immediately as a command for immediate effects.
-
-In order to use the Caffe binaries, libraries, or include files, they need to be reachable through the search path, so one solution is to copy them into their respective directories: from the distribute directory to the /usr/bin or /usr/lib or /usr/include.
-
-* Models download not covered in these instructions. See https://github.com/BVLC/caffe/wiki/Model-Zoo *
 
 
-For most Linux programs compiled from source, you can attempt to build a package that can be installed and uninstalled with a single click.
+untuk mengecek proses instalasi pada linuk, silakan install checkinstall. 
 
 ```
 sudo apt-get install checkinstall
@@ -186,7 +185,6 @@ Now, when you execute the:
 sudo checkinstall
 ```
 
-and fill out a form with some easy questions, you will have the package made automatically. However, this uses the command "make install" in the background, which will fail, because the Caffe project does not have the target "install" configured in the Makefile.
 
 ----------------------------------------------------------------------------------------------------
 
@@ -197,8 +195,6 @@ pada ubuntu, updatelah repository driver dan install Nvidia Graphic Driver. liha
 
 ###2. Instalasi CUDA Toolkit
 silakan kunjungi website cuda toolkit di https://developer.nvidia.com/cuda-toolkit dan download untuk proses instlasi. ada tiga pilihan file, tapi saya menyarankan untuk menggunakan versi .runfile . Jangan lupa unutk membuat akun nvidia. 
-
-
 
 
 ```
@@ -243,4 +239,9 @@ Kembali ke tahap, Instalasi caffe. Jika anda sudah mengcompile maka recompile de
 ----------------------------------------------------------------------------------------
 
 ##Instalasi Digits
+
+Setelah Caffe dan Cuda Toolkit selesai di install. Tahap berikutnya adalah proses instalasi Digits. 
+Digits adalah visualisasi dari proses deeplearning yang dapat mempermudah kita dalam proses learning dan pembuatan database LMBD. 
+
+
 > https://github.com/NVIDIA/DIGITS/blob/master/docs/BuildDigits.md

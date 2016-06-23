@@ -51,27 +51,47 @@ Setelah selesai proses download dan ekstraksi silakan coppy file Makefile.config
 cp Makefile.config.example Makefile.config
 ```
 
-and open it for editing (with a text editor). I use the kate editor for this purpose, so the command that I execute goes as follows. You first need to install the kate editor with:
+##3. Konfigurasi 
+Jika anda menginginkan menggunakan CPU only atau ingin menggunakan GPU, disinilah tahap konfigurasinya. 
+silakan buka Makefile.config dengan menggunakan text editor dan ikuti instruksi berikut ini. dalam hal ini saya menggunakan gedit untuk proses editing.  
 
-
-and then you can edit the configuration file with:
 
 ```
 sudo gedit ./Makefile.config &
 ```
+Jika anda menggunakan CPU only dalam proses deeplearning silakan uncoment pada kata CPU_ONLY di makefile.config.
+> skip jika anda menggunakan GPU.
 
-> skip if u use GPU
-The following line in the configuration file tells the program to use CPU only for the computations. 
+```
+CPU_ONLY := 1
+```
+step diatas adalah settingan computer tanpa menggunakan NVIDIA graphics card. 
 
-> CPU_ONLY := 1
+Jika anda menggunakan GPU, tetap coment #CPU_ONLY := 1 . 
 
-This is the typical setting for a computer without any NVIDIA graphics card and it is typical for the installation of Caffe inside the typical virtual machine. (Notice that there is a special type of virtual machine inside the Ubuntu host machine that can access the physical NVIDIA graphics card directly. See https://github.com/NVIDIA/nvidia-docker)
-
-Change the line accordingly by commenting it out (# CPU_ONLY := 1) if you have an NVIDIA graphics card with the proprietary driver, CUDA toolkit and CUDNN installed. The Makefile.config should contain the following lines, so find them and fill them in.
-
+Agar system mengenali CUDA toolkit dan CUDNN, silakan masukan settingan berikut ini pada Makefile,config.
+ 
 > PYTHON_INCLUDE := /usr/include/python2.7 /usr/lib/python2.7/dist-packages/numpy/core/include  
 
+untuk mempermudah proses instalasi, silakan gunakan virtualenv, agar bisa mengisolasi dengan python env. 
+
 > (For ways to create an isolated Python environment, explore the topic of virtual environments here: http://docs.python-guide.org/en/latest/dev/virtualenvs/)
+
+```
+pip install virtualenv
+#instalasi virtual inv
+
+cd $caffe_master
+#pindah ke dir. caffe
+
+virtualenv venv
+#membuat virual env
+
+pip install requests
+#barulah proses isntalasi apa yang diminta. 
+```
+
+kembali ke proses konfigurasu file Makefile.config, lengkapi seperti pada dibawah ini. 
 
 > WITH_PYTHON_LAYER := 1
 
@@ -80,9 +100,7 @@ Change the line accordingly by commenting it out (# CPU_ONLY := 1) if you have a
 > LIBRARY_DIRS := $(PYTHON_LIB) /usr/local/lib /usr/lib /usr/lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu/hdf5/serial
 
 
-Now lets continue with the instructions for version 15.10.
-
-Execute the additional commands:
+khusus untuk intruksi pada ubuntu 15.10. 
 
 ```
 find . -type f -exec sed -i -e 's^"hdf5.h"^"hdf5/serial/hdf5.h"^g' -e 's^"hdf5_hl.h"^"hdf5/serial/hdf5_hl.h"^g' '{}' \;
@@ -94,12 +112,12 @@ sudo ln -s libhdf5_serial.so.8.0.2 libhdf5.so
 sudo ln -s libhdf5_serial_hl.so.8.0.2 libhdf5_hl.so
 ```
 
-In Ubuntu 16.04, the file versions are different. Visit /usr/lib/x86_64-linux-gnu/ and list the contents. The versions are 10.1.0 and 10.0.2 respectively.
-
-Now lets return to the unpacked Caffe directory caffe-master and enter these commands:
+sekarang kembali pada caffe-master dan jalankan perintah seperti ini. dalam tahap ini gunakan virtual env. 
 
 ```
 cd python
+
+virtualenv venv
 
 for req in $(cat requirements.txt); do pip install $req; done
 ```
@@ -108,9 +126,11 @@ for req in $(cat requirements.txt); do pip install $req; done
 --------------------------------------------------------------------------------------------------------------
 
 
-NOTE: If the Ubuntu operating system was updated, perhaps the Python layer needs to be updated and recompiled, because the Python module no longer works. Perform this step again in that case.
+NOTE: Jika sistem ubuntu update, dan step diatas error silakan coba dengan perintah dibawah ini.
 
 ```
+virtualenv venv
+
 for req in $(cat requirements.txt); do pip install $req; done
 
 In case of any problems, try:

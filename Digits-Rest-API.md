@@ -4,7 +4,7 @@ Digits Menyediakan Rest API untuk mempermudah kita. response dari Digits adalah 
 
 
 *Generated Jun 25, 2015*
-
+##1. find dataset
 ### `/datasets/<job_id>.json`
 
 > Show a DatasetJob
@@ -30,6 +30,8 @@ $ curl http://0.0.0.0:5000/datasets/id-digits.json
 
 Location: [`digits/dataset/views.py@15`](../digits/dataset/views.py#L15)
 
+##2. Clasification Dataset Image
+
 ### `/datasets/images/classification.json`
 
 > Creates a new ImageClassificationDatasetJob
@@ -53,6 +55,8 @@ $ curl http://0.0.0.0:5000/datasets/id-digits.json
 
 Location: [`digits/dataset/images/classification/views.py@217`](../digits/dataset/images/classification/views.py#L217)
 
+##3. Find Status 
+
 ### `/index.json`
 
 > DIGITS home page
@@ -75,6 +79,8 @@ Methods: **GET**
 
 Location: [`digits/views.py@22`](../digits/views.py#L22)
 
+##4. Show a ModelJob
+
 ### `/models/<job_id>.json`
 
 > Show a ModelJob
@@ -91,6 +97,8 @@ Arguments: `job_id`
 
 Location: [`digits/model/views.py@31`](../digits/model/views.py#L31)
 
+##5. Create New Image Clasification
+
 ### `/models/images/classification.json`
 
 > Create a new ImageClassificationModelJob
@@ -103,6 +111,7 @@ Methods: **POST**
 
 Location: [`digits/model/images/classification/views.py@53`](../digits/model/images/classification/views.py#L53)
 
+##6. Create clasify many
 ### `/models/images/classification/classify_many.json`
 
 > Classify many images and return the top 5 classifications for each
@@ -115,6 +124,7 @@ Methods: **POST**
 
 Location: [`digits/model/images/classification/views.py@287`](../digits/model/images/classification/views.py#L287)
 
+##7. Classfify one Image
 ### `/models/images/classification/classify_one.json`
 
 > Classify one image and return the top 5 classifications

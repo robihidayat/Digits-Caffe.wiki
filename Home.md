@@ -81,14 +81,22 @@ untuk mempermudah proses instalasi, silakan gunakan virtualenv, agar bisa mengis
 pip install virtualenv
 #instalasi virtual inv
 
-cd $caffe_master
+#setting Virtual Env
+virtualenv -p /usr/bin/python2.7 venv
+
+
+cd $caffe_master/python
 #pindah ke dir. caffe
 
-virtualenv venv
+source venv/bin/activate
 #membuat virual env
 
 pip install requests
-#barulah proses isntalasi apa yang diminta. 
+#barulah proses isntalasi apa yang diminta.
+
+#when finish
+deactivate
+
 ```
 
 kembali ke proses konfigurasu file Makefile.config, lengkapi seperti pada dibawah ini. 

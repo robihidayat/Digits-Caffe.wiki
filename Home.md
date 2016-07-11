@@ -241,10 +241,12 @@ Download dan Install .deb untuk CUDNN 5 library dari website https://developer.n
 
 Alternative, silakan download zip file dan extrak pada path yang sama dengan Cuda Toolkit berada. bisa jadi file cuda berada pada
 
-> tar -zxf cudnn-7.0-linux-x64-v3.0-prod.tgz
-> cd cuda
-> sudo cp lib64/* /usr/local/cuda/lib64/
-> sudo cp include/cudnn.h /usr/local/cuda/include/
+~~~
+tar -zxf cudnn-7.0-linux-x64-v3.0-prod.tgz
+cd cuda
+sudo cp lib64/* /usr/local/cuda/lib64/
+sudo cp include/cudnn.h /usr/local/cuda/include/
+~~~
 
 Reboot Ubuntu, setelah menambahkan envirement System. 
 
